@@ -22,9 +22,13 @@ export default function Hero() {
           <span className="hero__meta-sep" aria-hidden="true">
             ·
           </span>
-          <a href={profile.company.url} target="_blank" rel="noopener noreferrer">
-            {profile.company.name} ↗
-          </a>
+          {profile.company.url ? (
+            <a href={profile.company.url} target="_blank" rel="noopener noreferrer">
+              {profile.company.name} ↗
+            </a>
+          ) : (
+            <span>{profile.company.name}</span>
+          )}
         </p>
 
         <div className="hero__ctas">

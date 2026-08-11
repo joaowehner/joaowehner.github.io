@@ -31,9 +31,13 @@ export default function About() {
           </p>
           <p className="about__card-line">
             <span className="about__key">empresa</span>
-            <a href={profile.company.url} target="_blank" rel="noopener noreferrer">
-              {profile.company.name} ↗
-            </a>
+            {profile.company.url ? (
+              <a href={profile.company.url} target="_blank" rel="noopener noreferrer">
+                {profile.company.name} ↗
+              </a>
+            ) : (
+              <span>{profile.company.name}</span>
+            )}
           </p>
         </aside>
       </div>

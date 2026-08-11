@@ -45,7 +45,7 @@ export interface Profile {
   headline: string
   subheadline: string
   location: string
-  company: { name: string; url: string }
+  company: { name: string; url?: string }
   about: string[]
   email: string
   /** Link wa.me completo; omita para esconder o CTA de WhatsApp */
@@ -64,14 +64,13 @@ export const profile: Profile = {
   role: 'Desenvolvedor Full-Stack e CEO',
   headline: 'Construo e ofereço soluções tecnológicas para o mercado imobiliário.',
   subheadline:
-    'Sócio e Co-CEO no Grupo Wehner e na TSW Soluções Inteligentes. Lidero a operação e a tecnologia das empresas, cuidando dos sites, das integrações e da automação de leads, do código ao deploy com React, TypeScript e Node.',
+    'CEO da Wehner Technologies e sócio da TSW Soluções Inteligentes. Atuo entre tecnologia e negócios, criando produtos, sites, integrações e automações, do código ao deploy.',
   location: 'Campo Grande · MS, Brasil',
   company: {
-    name: 'TSW Soluções Inteligentes',
-    url: 'https://tswsolucoesinteligentes.com.br',
+    name: 'Wehner.tech',
   },
   about: [
-    'Sou desenvolvedor full-stack e Co-CEO na TSW Soluções Inteligentes e no Grupo Wehner, ecossistema de negócios e tecnologia imobiliária em Campo Grande. Liderar a operação muda o jeito de programar: cada decisão técnica aqui também é uma decisão de negócio.',
+    'Sou desenvolvedor full-stack, CEO da Wehner Technologies e sócio da TSW Soluções Inteligentes. Atuar diretamente na operação muda o jeito de programar: cada decisão técnica também precisa fazer sentido como decisão de negócio.',
     'Na prática, isso se traduz em sites em produção, integrações que centralizam a captação de leads e fluxos de atendimento automatizados com IA, tudo mantido de ponta a ponta por mim, do layout ao deploy.',
     'Este site é parte desse ecossistema: construído do zero com React e TypeScript, sem template e com o código aberto no GitHub.',
   ],

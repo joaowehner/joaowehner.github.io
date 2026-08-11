@@ -63,7 +63,7 @@ export const commands: TerminalCommand[] = [
     run: (p) => ({
       lines: [
         { text: p.displayName, kind: 'title' },
-        { text: `${p.role} · Co-CEO no Grupo Wehner e na ${p.company.name}`, kind: 'out' },
+        { text: `${p.role} · CEO da Wehner Technologies · Sócio da TSW Soluções Inteligentes`, kind: 'out' },
         { text: p.location, kind: 'muted' },
       ],
     }),
@@ -149,7 +149,7 @@ export const commands: TerminalCommand[] = [
   {
     name: 'tsw',
     description: 'abre o site da TSW em nova aba',
-    run: (p) => openSocial(p, 'tsw', p.company.name),
+    run: (p) => openSocial(p, 'tsw', p.social.find(s => s.id === 'tsw')?.label ?? 'TSW Soluções Inteligentes'),
   },
   {
     name: 'clear',

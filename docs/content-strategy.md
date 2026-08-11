@@ -14,7 +14,7 @@ uma demonstração de trabalho.
 
 ## Posicionamento
 
-> Desenvolvedor Full-Stack e Co-CEO no Grupo Wehner e na TSW Soluções Inteligentes —
+> Desenvolvedor Full-Stack, CEO da Wehner Technologies e sócio da TSW Soluções Inteligentes —
 > constrói tecnologia para os mercados imobiliário e de crédito.
 
 O posicionamento veio da **headline do próprio LinkedIn** do João, que é específica e
@@ -33,7 +33,7 @@ real (imobiliário + crédito). Essa concretude é o diferencial — nada de fra
 |---|---|
 | Headline (H1 visual) | João Guilherme — Desenvolvedor Full-Stack |
 | Frase de impacto | "Construo e ofereço soluções tecnológicas para o mercado imobiliário." |
-| Subheadline | Sócio e Co-CEO no Grupo Wehner e na TSW Soluções Inteligentes. Lidero a operação e a tecnologia das empresas, cuidando dos sites, das integrações e da automação de leads, do código ao deploy com React, TypeScript e Node. |
+| Subheadline | CEO da Wehner Technologies e sócio da TSW Soluções Inteligentes. Atuo entre tecnologia e negócios, criando produtos, sites, integrações e automações, do código ao deploy. |
 | CTA primário | Ver projetos |
 | CTA secundário | GitHub ↗ / LinkedIn ↗ |
 | CTA de contato | WhatsApp / enviar e-mail / copiar e-mail |
@@ -60,7 +60,7 @@ Proibidos: "apaixonado por tecnologia", "transformando ideias em realidade" e af
 | Marca "joaowehner" | resposta do João | confirmada |
 | Headline/posicionamento | LinkedIn (perfil próprio) | confirmada |
 | Localização Campo Grande·MS | LinkedIn + Instagram | confirmada |
-| Sócio e Co-CEO | LinkedIn | confirmada |
+| CEO Wehner Tech / Sócio TSW | LinkedIn | confirmada |
 | Projetos TSW (site, leads bridge, CRM) | repositórios GitHub + deploys públicos | confirmada (detalhes a validar com João) |
 | Stack principal | headline do LinkedIn | confirmada |
 | "IA aplicada" | Instagram ("Consultor de IA Júnior") | provável — divergência com LinkedIn anotada |
