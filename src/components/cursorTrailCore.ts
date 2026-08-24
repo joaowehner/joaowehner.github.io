@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────
-// Núcleo puro do TerminalPacketTrail — matemática de cor, spawn
+// Núcleo puro do TerminalPacketTrail: matemática de cor, spawn
 // e curvas de vida das partículas. Sem DOM: testável em Node.
 // A camada visual (Canvas) vive em CursorTrail.tsx.
 // ─────────────────────────────────────────────────────────────
 
-/** Limite de partículas simultâneas — pool fixo, sem alocação por frame. */
+/** Limite de partículas simultâneas: pool fixo, sem alocação por frame. */
 export const TRAIL_MAX_PARTICLES = 56
 
 /** Distância percorrida (px) entre nascimentos de partículas. */
@@ -12,10 +12,10 @@ export const TRAIL_SPACING = 13
 /** Sobre elementos interativos o rastro fica mais curto e definido. */
 export const TRAIL_SPACING_INTERACTIVE = 17
 
-/** Vida da partícula (ms): base + variação → 460–680. */
+/** Vida da partícula (ms): base + variação → 460 a 680. */
 export const TRAIL_LIFE_MIN = 460
 export const TRAIL_LIFE_RANGE = 220
-/** Banda mais curta durante hover interativo: 450–530 ms. */
+/** Banda mais curta durante hover interativo: 450 a 530 ms. */
 export const TRAIL_LIFE_INTERACTIVE_MIN = 450
 export const TRAIL_LIFE_INTERACTIVE_RANGE = 80
 
@@ -28,7 +28,7 @@ export interface Rgb {
   b: number
 }
 
-/** Converte '#rgb' ou '#rrggbb' (com espaços ao redor) em canais 0–255. */
+/** Converte '#rgb' ou '#rrggbb' (com espaços ao redor) em canais 0 a 255. */
 export function parseHexColor(hex: string): Rgb | null {
   const value = hex.trim().replace(/^#/, '')
   if (!/^[0-9a-fA-F]{3}$|^[0-9a-fA-F]{6}$/.test(value)) return null
@@ -75,7 +75,7 @@ export function forEachSpawnOffset(
   emit: (offset: number) => void,
 ): number {
   if (dist <= 0 || spacing <= 0) return carry
-  // carry pode exceder o spacing se ele mudou (hover) — nunca recuar
+  // carry pode exceder o spacing se ele mudou (hover): nunca recuar
   for (let off = Math.max(spacing - carry, 0); off <= dist; off += spacing) {
     emit(off)
   }
@@ -102,7 +102,7 @@ export interface TrailGlyph {
 
 /**
  * Sorteia a forma da partícula, r ∈ [0, 1). Pontos dominam; caracteres
- * são tempero raro — nada de chuva binária.
+ * são tempero raro, sem chuva binária.
  */
 export function pickGlyph(r: number): TrailGlyph {
   if (r < 0.5) return { kind: 'dot', char: '' }

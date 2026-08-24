@@ -6,7 +6,7 @@
   gap: var(--space-5);
 }
 
-/* Card ímpar final ocupa a linha toda — evita órfão de meia largura */
+/* Card ímpar final ocupa a linha toda: evita órfão de meia largura */
 .projects__card:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }

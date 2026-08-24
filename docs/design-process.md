@@ -4,11 +4,11 @@
 
 | Etapa | Ferramenta | Efeito verificável no projeto |
 |---|---|---|
-| Descoberta | pesquisa dos perfis públicos (LinkedIn, GitHub, Instagram) | headline, cargo, localização e projetos extraídos das fontes reais — zero conteúdo inventado |
+| Descoberta | pesquisa dos perfis públicos (LinkedIn, GitHub, Instagram) | headline, cargo, localização e projetos extraídos das fontes reais, zero conteúdo inventado |
 | Sistema visual | princípios de motion design | tokens `--t-fast: 140ms`/`--t-base: 240ms` + easing padrão; transições só para feedback de estado (hover, cópia, aba ativa) |
-| Revisão visual (ciclos 1–3) | Playwright — `visual-review.mjs` | screenshots nas 9 resoluções + detector automático de overflow |
-| Validação funcional | Playwright — `interaction-review.mjs` | 17 testes: terminal, autocomplete, histórico, clear, navegação, menu mobile, clipboard, links externos |
-| Acessibilidade | axe-core — `a11y-review.mjs` | 1 violação encontrada (contraste `--text-3`) e corrigida; revalidado: 0 violações |
+| Revisão visual (ciclos 1 a 3) | Playwright (`visual-review.mjs`) | screenshots nas 9 resoluções + detector automático de overflow |
+| Validação funcional | Playwright (`interaction-review.mjs`) | 17 testes: terminal, autocomplete, histórico, clear, navegação, menu mobile, clipboard, links externos |
+| Acessibilidade | axe-core (`a11y-review.mjs`) | 1 violação encontrada (contraste `--text-3`) e corrigida; revalidado: 0 violações |
 | Testes unitários | Vitest | 12 testes da lógica pura do terminal |
 | Revisão final | conselho de revisão em 6 perspectivas (Product, UI, UX, Frontend, Acessibilidade, Marca) | achados verificados um a um contra o código e as capturas antes de virar correção |
 
@@ -16,15 +16,15 @@
 
 Duas direções foram consideradas dentro do conceito terminal:
 
-### A — Terminal editorial minimalista ✅ escolhida
+### A: Terminal editorial minimalista (escolhida)
 
 Tipografia como protagonista, um único terminal interativo como peça de identidade,
 muito respiro, superfícies escuras com diferenças sutis, um só verde de destaque.
 **Por quê**: com conteúdo enxuto, uma interface
 densa estilo IDE ficaria vazia e artificial. A direção editorial valoriza o texto
-de posicionamento — que é o ativo mais forte do João (CEO + produto/SaaS + mercado específico).
+de posicionamento, que é o ativo mais forte do João (CEO + produto/SaaS + mercado específico).
 
-### B — Terminal técnico estilo IDE ❌ descartada
+### B: Terminal técnico estilo IDE (descartada)
 
 Abas, árvore de arquivos, painéis, status bar rica. Vantagem: mais "wow" técnico.
 Riscos que motivaram o descarte: densidade sem conteúdo para sustentá-la, mais
@@ -54,12 +54,12 @@ Tudo em `src/styles/tokens.css`:
 - Cards de projeto = janelas com caminho `~/projects/...` + status chip.
 - Navegação = `./secao` com item ativo sublinhado.
 - Rodapé = linha de status.
-- Terminal interativo real no hero — mas **todo o conteúdo existe em HTML
+- Terminal interativo real no hero, mas **todo o conteúdo existe em HTML
   convencional**; nenhuma informação depende do terminal.
 
 ## Ciclos de revisão visual
 
-### Ciclo 1 — estrutura (screenshots `c1`)
+### Ciclo 1: estrutura (screenshots `c1`)
 Problemas encontrados e corrigidos:
 1. **Overflow horizontal mobile** (`.links__row` 393px em viewport 360/390):
    grid item com `min-width: auto` + handle `nowrap`. Fix: `minmax(0,1fr)` +
@@ -71,12 +71,12 @@ Problemas encontrados e corrigidos:
    6rem duplo. Fix: teto de `54rem` no hero, seções para 4rem.
 4. **Terminal com área vazia alta**: `min-height` 15rem → 13rem.
 
-### Ciclo 2 — refinamento (screenshots `c2`)
+### Ciclo 2: refinamento (screenshots `c2`)
 - 17/17 testes de interação passam; console 100% limpo em 9 viewports.
 - axe-core: contraste de `--text-3` reprovado (3,6:1) → token clareado para
   `#6e7f95` (≈4,8:1) → 0 violações.
 
-### Ciclo 3 — produção (screenshots `c3`)
+### Ciclo 3: produção (screenshots `c3`)
 
 Conselho de revisão em 6 perspectivas: 36 achados brutos → 26 confirmados por
 verificação adversarial contra o código e as capturas + 8 de severidade baixa.
@@ -115,7 +115,7 @@ Todos os aplicáveis corrigidos:
 - deploy.yml cancel-in-progress → false (não aborta deploy no meio).
 - Marca hardcoded → TopBar e Terminal leem profile.brand.
 
-**Não aplicado (exige dado real do João — pendência, não fabricado)**: métricas
+**Não aplicado (exige dado real do João, pendência não fabricada)**: métricas
 e datas nos projetos (nº de origens de leads, ano de lançamento).
 
 Validação final: lint ✓ · typecheck ✓ · 12 testes ✓ · build ✓ · 17/17
@@ -130,33 +130,33 @@ site), zero overshoot, só transform/opacity.
 
 **Narrativa em cinco atos (~5,7s, pulável a qualquer momento):**
 
-1. *Vazio* (0–0,5s) — cursor de bloco piscando sozinho no escuro.
-2. *Comando* (0,5–1,8s) — `❯ ssh joaowehner@web` digita sozinho (70ms/char),
+1. *Vazio* (0 a 0,5s): cursor de bloco piscando sozinho no escuro.
+2. *Comando* (0,5 a 1,8s): `❯ ssh joaowehner@web` digita sozinho (70ms/char),
    ecoando o título real da janela do terminal do site.
-3. *Resposta* (2,1–3,1s) — três linhas de verificação com leader pontilhado e
+3. *Resposta* (2,1 a 3,1s): três linhas de verificação com leader pontilhado e
    `ok` verde chegando 150ms após cada linha (stagger 320ms); o glow ambiente
-   floresce em 2s — **o mesmo gradiente do `body::before` do site**, para a
+   floresce em 2s, **o mesmo gradiente do `body::before` do site**, para a
    costura da saída ser invisível.
-4. *Revelação* (3,4–4,6s) — nome sobe por clip reveal (600ms), papel em mono
+4. *Revelação* (3,4 a 4,6s): nome sobe por clip reveal (600ms), papel em mono
    verde 200ms depois; prompt e status esmaecem a 35% (staging).
-5. *Saída* (5,0–5,7s) — cortina acelera (`0.3,0,1,1`); o hero sobe ao encontro
+5. *Saída* (5,0 a 5,7s): cortina acelera (`0.3,0,1,1`); o hero sobe ao encontro
    em stagger de 60ms por elemento (terminal 240ms depois).
 
 **Decisões de craft registradas:**
-- Alturas da identidade reservadas desde o 1º frame — o palco nunca salta
+- Alturas da identidade reservadas desde o 1º frame: o palco nunca salta
   (defeito de ~64px detectado em captura e corrigido).
-- Glow com os mesmos alphas do site (0,05/0,04) — versões mais fortes criavam
+- Glow com os mesmos alphas do site (0,05/0,04): versões mais fortes criavam
   banding visível em fundo escuro.
-- Sem autofoco no botão "pular" — o anel de foco poluía o ato contemplativo;
+- Sem autofoco no botão "pular": o anel de foco poluía o ato contemplativo;
   Esc/Enter funcionam via listener global.
 - Skip: botão `pular [esc]` visível a partir de 600ms, saída rápida de 320ms.
 - Gating por `sessionStorage` (uma vez por sessão); `main` fica `inert` sob a
   intro; scroll travado durante a exibição.
 - **Decisão do dono (02/08/2026)**: `prefers-reduced-motion` removido de todo o
-  site — animações sempre ativas. Registrado como escolha consciente do João,
+  site, animações sempre ativas. Registrado como escolha consciente do João,
   contra a recomendação WCAG 2.3.3.
 
-**Validação**: suite própria (`scripts/intro-review.mjs`, 9 cenários — fases,
+**Validação**: suite própria (`scripts/intro-review.mjs`, 9 cenários: fases,
 skip por botão e Esc, gating de sessão, hero após handoff, erros de página) +
 frames capturados de cada ato. Lighthouse com a intro ativa: 99·100·100·100,
 LCP 1,7s, CLS 0. Custo no bundle: ~1 kB gzip.

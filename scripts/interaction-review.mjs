@@ -45,7 +45,7 @@ await input.fill('pro')
 await input.press('Tab')
 ok('autocomplete tab', (await input.inputValue()) === 'projects')
 
-// 3. Executa projects — deve rolar até a seção
+// 3. Executa projects: deve rolar até a seção
 await input.press('Enter')
 await page.waitForTimeout(900)
 const projectsVisible = await page.locator('#projetos').evaluate((el) => {
@@ -68,7 +68,7 @@ await input.press('Enter')
 const errText = await page.locator('.terminal__line--error').last().innerText()
 ok('comando desconhecido mostra erro', errText.includes('xyz'))
 
-// 6. clear — re-semeia apenas a dica de uso (estado vazio orientado)
+// 6. clear: re-semeia apenas a dica de uso (estado vazio orientado)
 await input.fill('clear')
 await input.press('Enter')
 const entryCount = await page.locator('.terminal__entry').count()

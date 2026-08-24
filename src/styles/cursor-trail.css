@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   TerminalPacketTrail — camada fixa do cursor trail.
+   TerminalPacketTrail: camada fixa do cursor trail.
    Puramente decorativa: não captura eventos, não entra no fluxo
    do documento e fica abaixo do nav (--z-nav) e do menu.
    As cores vêm dos tokens --trail-* lidos pelo Canvas.

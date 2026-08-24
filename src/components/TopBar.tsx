@@ -70,7 +70,7 @@ export default function TopBar() {
         <a
           href="#inicio"
           className="topbar__brand"
-          aria-label={`${profile.brand} — voltar ao início`}
+          aria-label={`${profile.brand}: voltar ao início`}
         >
           <span className="topbar__prompt" aria-hidden="true">
             ❯

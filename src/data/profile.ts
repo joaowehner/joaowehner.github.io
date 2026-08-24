@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
-// Fonte única de conteúdo do site. Edite aqui — os componentes
-// e o terminal leem tudo deste arquivo.
+// Fonte de conteúdo do site. Os componentes e o terminal
+// leem as informações deste arquivo.
 // ─────────────────────────────────────────────────────────────
 
 export interface SocialLink {
@@ -62,18 +62,18 @@ export const profile: Profile = {
   fullName: 'João Guilherme Wehner Ricartes',
   displayName: 'João Guilherme',
   role: 'Desenvolvedor Full-Stack e CEO',
-  headline: 'Construo produtos SaaS, automações e soluções para operações comerciais.',
+  headline: 'Construo produtos SaaS, automações e integrações para operações comerciais.',
   subheadline:
-    'Desenvolvedor Full-Stack e CEO da Wehner Technologies. Desenvolvo produtos SaaS, integrações, automações e soluções digitais para operações comerciais, com forte aplicação no mercado imobiliário. Atualmente lidero o desenvolvimento da Wehner.tech.',
+    'Desenvolvedor full-stack e CEO da Wehner Technologies. Crio produtos SaaS, automações e integrações voltados para operações comerciais e mercado imobiliário, liderando a engenharia da Wehner.tech.',
   location: 'Campo Grande · MS, Brasil',
   company: {
     name: 'Wehner Technologies',
     url: 'https://wehner.tech/',
   },
   about: [
-    'Sou desenvolvedor full-stack e CEO da Wehner Technologies. Construo produtos SaaS, automações e soluções digitais para operações comerciais, com forte especialização no mercado imobiliário. Atuar entre produto, arquitetura e negócio muda o jeito de programar: cada decisão técnica precisa resolver um gargalo operacional real.',
-    'Hoje lidero a evolução da Wehner.tech — uma plataforma CRM SaaS multi-tenant — além de arquitetar integrações de captação de leads, automações de atendimento e soluções em produção mantidas de ponta a ponta por mim, do layout ao deploy.',
-    'Este site é parte desse ecossistema: construído do zero com React e TypeScript, sem template e com o código aberto no GitHub.',
+    'Sou desenvolvedor full-stack e CEO da Wehner Technologies. Trabalho na criação de produtos SaaS, automações e integrações para operações comerciais, com foco prático no mercado imobiliário. Participar do produto e da engenharia muda as prioridades: cada linha de código precisa resolver um gargalo real da operação.',
+    'Meu foco principal é a Wehner.tech, plataforma CRM SaaS multi-tenant que desenvolvo e mantenho em produção. Também construo integrações de leads, fluxos de atendimento com IA e aplicações web usadas no dia a dia de empresas clientes.',
+    'Este site foi feito do zero com React e TypeScript, sem templates, com código aberto no GitHub para quem quiser ver como foi estruturado.',
   ],
   email: 'joaowehner@gmail.com',
   whatsappUrl: 'https://wa.me/5567998575834',
@@ -121,7 +121,7 @@ export const profile: Profile = {
       name: 'WEHNER.tech',
       tagline: 'Plataforma CRM SaaS multi-tenant para operações comerciais',
       description:
-        'CRM SaaS multi-tenant com gestão de contatos e leads, distribuição com posse temporária, pipelines de vendas, WhatsApp oficial, Inbox compartilhada, campanhas e automações.',
+        'CRM SaaS multi-tenant para gestão de contatos, distribuição de leads com posse temporária, funis de vendas, WhatsApp oficial, caixa de entrada compartilhada e automações.',
       role: 'Produto, arquitetura e desenvolvimento full-stack',
       tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Supabase'],
       status: 'em produção',
@@ -131,11 +131,11 @@ export const profile: Profile = {
     {
       id: 'tsw-plataforma',
       path: '~/projects/tsw-plataforma',
-      name: 'TSW — Site institucional',
-      tagline: 'Presença digital desenvolvida para a TSW Soluções Inteligentes',
+      name: 'TSW: Site institucional',
+      tagline: 'Presença digital para consultoria imobiliária e de crédito',
       description:
-        'Presença digital desenvolvida para a TSW Soluções Inteligentes, cliente da Wehner Technologies: serviços, metodologia e captação de clientes para consultoria de negócios imobiliários e crédito.',
-      role: 'Desenvolvimento completo, do layout ao deploy',
+        'Site institucional desenvolvido para a cliente TSW Soluções Inteligentes, com apresentação de serviços, curadoria de negócios e formulários conectados à captação de leads.',
+      role: 'Desenvolvimento frontend e deploy',
       tech: ['HTML', 'CSS', 'JavaScript', 'Hostinger'],
       status: 'em produção',
       url: 'https://tswsolucoesinteligentes.com.br',
@@ -145,10 +145,10 @@ export const profile: Profile = {
       id: 'tsw-leads',
       path: '~/projects/tsw-leads-bridge',
       name: 'TSW Leads API Bridge',
-      tagline: 'Captação e entrega de leads para a operação da cliente TSW',
+      tagline: 'Centralização e roteamento de leads para atendimento',
       description:
-        'Integração desenvolvida para a operação da cliente TSW que centraliza leads do site, de formulários e de campanhas e os entrega direto ao fluxo comercial, com dashboard administrativo.',
-      role: 'Arquitetura e implementação',
+        'API em Node.js com painel administrativo criada para a cliente TSW. Recebe leads de campanhas e formulários, grava no banco de dados e entrega direto ao time comercial.',
+      role: 'Arquitetura de backend e implementação',
       tech: ['Node.js', 'JavaScript', 'PostgreSQL', 'APIs REST'],
       status: 'privado',
       footerNote: 'código privado, detalhes sob conversa',
@@ -157,10 +157,10 @@ export const profile: Profile = {
       id: 'joaowehner-site',
       path: '~/projects/joaowehner-site',
       name: 'Este site',
-      tagline: 'Portfólio-terminal construído do zero, sem template',
+      tagline: 'Portfólio interativo em estética de terminal',
       description:
-        'Página única em React 19 + TypeScript strict, CSS autoral com design tokens e terminal interativo testado. Lighthouse 99·100·100·100 e deploy contínuo no GitHub Pages.',
-      role: 'Design e desenvolvimento completos',
+        'Interface em React 19 e TypeScript com tema terminal, tokens de CSS próprios, comandos interativos testados e pipeline de deploy no GitHub Pages.',
+      role: 'Design de interface e desenvolvimento',
       tech: ['React', 'TypeScript', 'Vite', 'GitHub Actions'],
       status: 'em produção',
       url: 'https://github.com/joaowehner/joaowehner.github.io',
@@ -177,8 +177,8 @@ export const profile: Profile = {
     {
       id: 'pratica',
       title: 'experiência prática',
-      note: 'ferramentas do trabalho real',
-      items: ['TypeScript', 'React', 'Next.js', 'Node.js'],
+      note: 'tecnologias em produção',
+      items: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Supabase'],
     },
     {
       id: 'explorando',

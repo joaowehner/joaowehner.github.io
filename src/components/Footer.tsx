@@ -25,7 +25,7 @@ export default function Footer() {
           )}
         </p>
         <p className="footer__item footer__item--muted">
-          Disponível para projetos e parcerias imobiliárias
+          Disponível para produtos, integrações e parcerias
         </p>
       </div>
     </footer>

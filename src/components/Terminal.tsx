@@ -17,7 +17,7 @@ const hintEntry: Entry = {
   input: null,
   lines: [
     {
-      text: 'digite "help" ou use os atalhos abaixo — o site inteiro também funciona sem o terminal.',
+      text: 'digite "help" ou use os atalhos abaixo. O site inteiro também funciona sem o terminal.',
       kind: 'muted',
     },
   ],
@@ -112,7 +112,7 @@ export default function Terminal() {
         setInput(history[next])
       }
     } else if (e.key === 'Tab') {
-      // Tab só é capturado quando há autocomplete a fazer —
+      // Tab só é capturado quando há autocomplete a fazer:
       // Shift+Tab e campo vazio seguem o fluxo normal de foco.
       if (e.shiftKey || input.trim() === '') return
       const candidates = completeCommand(input)
@@ -139,14 +139,14 @@ export default function Terminal() {
   return (
     <section
       className="terminal"
-      aria-label="Terminal interativo — alternativa: use a navegação do site"
+      aria-label="Terminal interativo (alternativa: use a navegação do site)"
       onClick={focusInput}
     >
       <div className="terminal__bar">
         <span className="terminal__dot terminal__dot--red" aria-hidden="true" />
         <span className="terminal__dot terminal__dot--yellow" aria-hidden="true" />
         <span className="terminal__dot terminal__dot--green" aria-hidden="true" />
-        <span className="terminal__title">{profile.brand}@web — zsh</span>
+        <span className="terminal__title">{profile.brand}@web: zsh</span>
       </div>
 
       <div className="terminal__output" ref={outputRef} role="log" aria-live="polite">
@@ -193,7 +193,7 @@ export default function Terminal() {
             setHint([])
           }}
           onKeyDown={onKeyDown}
-          aria-label='Digite um comando — por exemplo, "help"'
+          aria-label='Digite um comando, por exemplo: "help"'
           autoComplete="off"
           autoCapitalize="off"
           autoCorrect="off"

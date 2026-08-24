@@ -74,7 +74,7 @@ const browser = await chromium.launch()
   await context.close()
 }
 
-// ── 5. Decisão do dono: animações sempre — intro aparece
+// ── 5. Decisão do dono: animações sempre, intro aparece
 //       mesmo com reduced-motion do sistema ─────────────────
 {
   const context = await browser.newContext({

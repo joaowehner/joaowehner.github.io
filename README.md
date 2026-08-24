@@ -1,4 +1,4 @@
-# Terminal Portfolio — João Guilherme W. Ricartes
+# Terminal Portfolio: João Guilherme W. Ricartes
 
 Aplicação web profissional de portfólio interativo com interface baseada em linha de comando (*Terminal UI*). O projeto combina estética retro-moderna com uma arquitetura de software moderna, performática e modular.
 

@@ -23,7 +23,7 @@ body {
   min-height: 100vh;
 }
 
-/* Brilho ambiente sutil no topo — identidade, não decoração */
+/* Brilho ambiente sutil no topo: identidade, não decoração */
 body::before {
   content: '';
   position: fixed;

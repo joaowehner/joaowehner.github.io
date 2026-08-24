@@ -5,14 +5,14 @@ import './Intro.css'
 
 // ─────────────────────────────────────────────────────────────
 // Introdução cinematográfica: sequência de boot do terminal.
-// Três atos — cursor solitário, comando que se digita sozinho,
-// sistema que desperta e revela o nome — e a cortina sobe.
+// Três atos: cursor solitário, comando que se digita sozinho,
+// sistema que desperta e revela o nome, e a cortina sobe.
 // Exibida uma vez por sessão; Esc/Enter ou "pular" encerram.
 // ─────────────────────────────────────────────────────────────
 
 const COMMAND = `ssh ${profile.brand}@web`
 
-/** Timeline central (ms) — cada fase referencia a anterior. */
+/** Timeline central (ms): cada fase referencia a anterior. */
 const T = {
   cursorAlone: 500,
   typeSpeed: 70,
@@ -62,7 +62,7 @@ export default function Intro({ onDone }: IntroProps) {
     schedule(finish, T.exitFast)
   }
 
-  // Sequência principal — replay em reload não faz sentido: marca já no início
+  // Sequência principal: replay em reload não faz sentido: marca já no início
   useEffect(() => {
     markIntroSeen()
     document.body.style.overflow = 'hidden'
@@ -113,7 +113,7 @@ export default function Intro({ onDone }: IntroProps) {
     <div
       className={`intro intro--${phase}`}
       role="dialog"
-      aria-label="Introdução — pressione Esc para pular"
+      aria-label="Introdução: pressione Esc para pular"
     >
       <div className="intro__glow" aria-hidden="true" />
 
@@ -137,7 +137,7 @@ export default function Intro({ onDone }: IntroProps) {
           ))}
         </div>
 
-        {/* Sempre presente para reservar altura — o palco não pode saltar
+        {/* Sempre presente para reservar altura: o palco não pode saltar
             quando a identidade entra em cena */}
         <div className="intro__identity" aria-hidden={phase !== 'reveal' && phase !== 'exit'}>
           <p className="intro__name-mask">

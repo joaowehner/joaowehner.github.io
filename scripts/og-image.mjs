@@ -55,13 +55,13 @@ const html = `<!doctype html>
       <div class="dot" style="background:#ff5f56"></div>
       <div class="dot" style="background:#ffbd2e"></div>
       <div class="dot" style="background:#27c93f"></div>
-      <div class="title">joaowehner@web — zsh</div>
+      <div class="title">joaowehner@web: zsh</div>
     </div>
     <div class="body">
       <div class="prompt"><span>~ $</span> whoami</div>
       <h1>João Guilherme</h1>
       <div class="role">Desenvolvedor Full-Stack e CEO · Wehner Technologies</div>
-      <div class="sub">Construo produtos SaaS, automações e soluções para operações comerciais.</div>
+      <div class="sub">Construo produtos SaaS, automações e integrações para operações comerciais.</div>
       <div class="foot"><b>wehner.tech</b><b>github.com/joaowehner</b><b>React · TypeScript · Node · Supabase</b></div>
     </div>
   </div>

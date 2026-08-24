@@ -40,8 +40,8 @@ const inPalette = (r, g, b) => {
 
 /**
  * Lê os pixels do trail: contagem, cores distintas e brancos. Cores só são
- * coletadas com alpha ≥ 48 — abaixo disso o getImageData devolve RGB
- * distorcido pelo arredondamento do armazenamento pré-multiplicado.
+ * coletadas com alpha ≥ 48 (abaixo disso o getImageData devolve RGB
+ * distorcido pelo arredondamento do armazenamento pré-multiplicado).
  */
 const readCanvas = (page, box = null) =>
   page.evaluate((region) => {

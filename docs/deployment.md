@@ -1,4 +1,4 @@
-# Deployment — GitHub Pages
+# Deployment: GitHub Pages
 
 ## Modelo escolhido
 
@@ -38,7 +38,7 @@ Se o repositório NÃO se chamar `joaowehner.github.io`, a URL vira
 
 ## Rollback
 
-- Reverter o commit problemático (`git revert <sha>`) e fazer push — o workflow
+- Reverter o commit problemático (`git revert <sha>`) e fazer push. O workflow
   republica a versão anterior.
 - Alternativa: *Actions → run anterior → Re-run all jobs*.
 
@@ -50,4 +50,4 @@ Se o repositório NÃO se chamar `joaowehner.github.io`, a URL vira
 3. Settings → Pages → Custom domain → preencher e aguardar o certificado.
 4. Atualizar canonical/OG/sitemap/`siteUrl` para o novo domínio.
 
-**Não criar `CNAME` antes de o domínio existir** — quebra o deploy.
+**Não criar `CNAME` antes de o domínio existir**, pois quebra o deploy.

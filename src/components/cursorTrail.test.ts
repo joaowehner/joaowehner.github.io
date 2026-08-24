@@ -84,7 +84,7 @@ describe('pickGlyph', () => {
     expect(pickGlyph(0.49).kind).toBe('dot')
   })
 
-  it('caracteres 0 e 1 são raros — sem chuva binária', () => {
+  it('caracteres 0 e 1 são raros, sem chuva binária', () => {
     const binary = [0.94, 0.95, 0.96, 0.97, 0.98, 0.99].filter((r) => {
       const g = pickGlyph(r)
       return g.char === '0' || g.char === '1'

@@ -1,6 +1,6 @@
 import type { Profile } from '../data/profile'
 
-// Saída do terminal é sempre texto tipado — nunca HTML. Entradas do
+// Saída do terminal em texto tipado, nunca HTML. Entradas do
 // usuário são tratadas como string pura; links só saem de `profile`.
 
 export type LineKind = 'out' | 'muted' | 'accent' | 'error' | 'link' | 'title'
@@ -37,7 +37,7 @@ const openSocial = (
 ): CommandResult => {
   const url = socialUrl(profile, id)
   return {
-    lines: [{ text: `abrindo ${label} — ${url}`, kind: 'muted' }],
+    lines: [{ text: `abrindo ${label}: ${url}`, kind: 'muted' }],
     action: { type: 'open', url },
   }
 }

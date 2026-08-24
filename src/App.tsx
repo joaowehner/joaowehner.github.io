@@ -11,7 +11,7 @@ import LinksHub from './components/LinksHub'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-// 'none': sem intro (retorno na sessão ou reduced-motion) — página estática.
+// 'none': sem intro (retorno na sessão ou reduced-motion), página estática.
 // 'active': intro cobrindo a página; hero aguarda invisível.
 // 'done': cortina subiu; hero entra em stagger ao encontro dela.
 type IntroState = 'none' | 'active' | 'done'

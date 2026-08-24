@@ -22,13 +22,13 @@ import {
 import '../styles/cursor-trail.css'
 
 // ─────────────────────────────────────────────────────────────
-// TerminalPacketTrail — microinteração nativa do terminal do site.
+// TerminalPacketTrail: microinteração nativa do terminal do site.
 // Um caret (quadrado vazado) acompanha o ponteiro; o movimento
 // emite um fluxo curto e discreto de "pacotes" monoespaçados
 // (·, >, _, 0, 1) que evaporam em ~0,5 s. Sobre elementos
 // interativos o caret abre em retículo [ ] âmbar.
 //
-// Tudo vive em refs e num pool fixo — nenhum setState por evento
+// Tudo vive em refs e num pool fixo, sem setState por evento
 // de ponteiro, nenhuma alocação relevante por frame. O rAF só
 // roda enquanto há algo para animar.
 // ─────────────────────────────────────────────────────────────
@@ -83,7 +83,7 @@ export default function CursorTrail() {
     const finePointer = window.matchMedia('(pointer: fine)')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-    // Cores lidas dos tokens — o efeito nunca diverge do tema
+    // Cores lidas dos tokens: o efeito nunca diverge do tema
     const rootStyles = getComputedStyle(document.documentElement)
     const readToken = (name: string, fallback: string): Rgb =>
       parseHexColor(rootStyles.getPropertyValue(name)) ?? (parseHexColor(fallback) as Rgb)
@@ -98,8 +98,8 @@ export default function CursorTrail() {
     }
     const INTERACTIVE_CSS = rgbCss(INTERACTIVE)
 
-    // Fontes pré-montadas por tamanho (6–9 px) a partir do token
-    // --font-mono — sem strings novas por frame
+    // Fontes pré-montadas por tamanho (6 a 9 px) a partir do token
+    // --font-mono, sem strings novas por frame
     const monoStack = rootStyles.getPropertyValue('--font-mono').trim() || MONO_STACK
     const charFonts = [6, 7, 8, 9].map((px) => `500 ${px}px ${monoStack}`)
 
@@ -133,7 +133,7 @@ export default function CursorTrail() {
     let active = false
 
     const resize = () => {
-      // a caixa real do canvas exclui a barra de rolagem clássica —
+      // a caixa real do canvas exclui a barra de rolagem clássica:
       // innerWidth a inclui e desalinharia o desenho perto da borda
       const rect = canvas.getBoundingClientRect()
       vw = rect.width || document.documentElement.clientWidth
@@ -147,7 +147,7 @@ export default function CursorTrail() {
     }
 
     // Mover a janela para um monitor de outra densidade muda o DPR sem
-    // disparar resize — a media query de resolução cobre esse caso e
+    // disparar resize. A media query de resolução cobre esse caso e
     // precisa ser re-inscrita a cada mudança
     let dprMql: MediaQueryList | null = null
     const onDprChange = () => {
@@ -194,7 +194,7 @@ export default function CursorTrail() {
       p.color = interactive ? INTERACTIVE_CSS : TONE_CSS[pickTone(Math.random())]
     }
 
-    // Contexto do segmento em curso — callback persistente para o spawn
+    // Contexto do segmento em curso: callback persistente para o spawn
     // não alocar closures na taxa do dispositivo de entrada
     let segDx = 0
     let segDy = 0
@@ -287,7 +287,7 @@ export default function CursorTrail() {
     }
 
     // Rolagem sob o cursor parado troca o elemento sob ele sem disparar
-    // pointerover em todos os navegadores — reavalia por hit-test
+    // pointerover em todos os navegadores: reavalia por hit-test
     const onScroll = () => {
       if (!hasPointer || document.hidden) return
       updateTarget(document.elementFromPoint(px, py))
@@ -319,7 +319,7 @@ export default function CursorTrail() {
       const size = 7 + morph * 4
       const half = size / 2
       // cada aresta são dois traços partindo dos cantos; o vão central
-      // cresce com o morph — quadrado fechado vira retículo [ ]
+      // cresce com o morph: quadrado fechado vira retículo [ ]
       const seg = half * (1 - morph * 0.68)
       ctx.strokeStyle = color
       ctx.globalAlpha = alpha
@@ -408,7 +408,7 @@ export default function CursorTrail() {
         drawCaret(rgbCss(mixRgb(PRIMARY, INTERACTIVE, morph)), 0.75 * presence)
       }
 
-      // dormir quando tudo assentou — CPU zero com o cursor parado
+      // dormir quando tudo assentou: CPU zero com o cursor parado
       const caretSettled = Math.abs(px - cx) < 0.3 && Math.abs(py - cy) < 0.3
       const presenceSettled = hasPointer ? presence > 0.995 : presence < 0.01
       const morphSettled = Math.abs(morph - morphTarget) < 0.01

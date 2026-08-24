@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   Introdução — sequência de boot. Personalidade premium:
+   Introdução: sequência de boot. Personalidade premium:
    easing var(--ease), zero overshoot, só transform/opacity.
    ───────────────────────────────────────────────────────────── */
 
@@ -20,7 +20,7 @@
    O glow nasce onde vive o glow do próprio site (topo-direita),
    para a saída conectar as duas atmosferas sem corte. */
 /* Mesmo gradiente do body::before do site: quando a cortina sobe,
-   a atmosfera é idêntica dos dois lados — costura invisível. */
+   a atmosfera é idêntica dos dois lados, com transição contínua. */
 .intro__glow {
   position: absolute;
   inset: 0;
@@ -45,7 +45,7 @@
   gap: var(--space-4);
 }
 
-/* ── Ato 1–2: cursor solitário e comando ───────────────────── */
+/* ── Atos 1 e 2: cursor solitário e comando ────────────────── */
 .intro__prompt {
   display: flex;
   align-items: center;

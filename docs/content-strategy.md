@@ -3,8 +3,8 @@
 ## Objetivo do site
 
 Divulgação de **marca pessoal** (definido pelo João). O site funciona como portfólio,
-apresentação profissional, central de links e cartão de visitas — e é, ele próprio,
-uma demonstração de trabalho.
+apresentação profissional, central de links e cartão de visitas, além de ser
+uma demonstração prática de trabalho.
 
 ## Público principal
 
@@ -14,24 +14,24 @@ uma demonstração de trabalho.
 
 ## Posicionamento
 
-> Desenvolvedor Full-Stack e CEO da Wehner Technologies —
-> constrói a Wehner.tech, produtos SaaS, automações e integrações para operações comerciais.
+> Desenvolvedor full-stack e CEO da Wehner Technologies.
+> Desenvolve a Wehner.tech, produtos SaaS, automações e integrações para operações comerciais.
 
 O posicionamento reflete a atuação real do João: desenvolvedor full-stack que lidera produto e negócio (Wehner Technologies / Wehner.tech) com foco em SaaS e operações reais (especialmente no mercado imobiliário).
 
 ## Proposta de valor
 
 - Tecnologia aplicada a negócio real, em produção (produtos SaaS multi-tenant, integrações, automação de leads).
-- Liderança de produto e engenharia: entende o problema do negócio e implementa a arquitetura completa.
+- Liderança de produto e engenharia: entende o problema da operação e implementa a arquitetura técnica.
 - Stack moderna: React, Next.js, TypeScript, Node, Supabase, PostgreSQL.
 
 ## Mensagens
 
 | Elemento | Texto |
 |---|---|
-| Headline (H1 visual) | João Guilherme — Desenvolvedor Full-Stack |
-| Frase de impacto | "Construo produtos SaaS, automações e soluções para operações comerciais." |
-| Subheadline | Desenvolvedor Full-Stack e CEO da Wehner Technologies. Desenvolvo produtos SaaS, integrações, automações e soluções digitais para operações comerciais, com forte aplicação no mercado imobiliário. Atualmente lidero o desenvolvimento da Wehner.tech. |
+| Headline (H1 visual) | João Guilherme: Desenvolvedor Full-Stack |
+| Frase de impacto | "Construo produtos SaaS, automações e integrações para operações comerciais." |
+| Subheadline | Desenvolvedor full-stack e CEO da Wehner Technologies. Crio produtos SaaS, automações e integrações voltados para operações comerciais e mercado imobiliário, liderando a engenharia da Wehner.tech. |
 | CTA primário | Ver projetos |
 | CTA secundário | Vamos conversar |
 | CTA de contato | WhatsApp / enviar e-mail / copiar e-mail |
@@ -39,14 +39,14 @@ O posicionamento reflete a atuação real do João: desenvolvedor full-stack que
 ## Tom
 
 Direto, técnico, sem jargão inflado. Primeira pessoa. Português brasileiro.
-Proibidos: "apaixonado por tecnologia", "transformando ideias em realidade" e afins.
+Proibidos: clichês como "apaixonado por tecnologia", "transformando ideias em realidade" e afins.
 
 ## Hierarquia de conteúdo
 
 1. Hero (identidade + posicionamento + terminal)
 2. Sobre (contexto: quem, onde, o quê)
 3. Projetos (prova: Wehner.tech SaaS + cases de clientes/integrações + este site)
-4. Stack (competências em 3 níveis honestos: principal / prática / explorando)
+4. Stack (competências em 3 níveis: principal / prática / explorando)
 5. Links (função link-in-bio com Wehner.tech em destaque)
 6. Contato (conversão)
 
@@ -62,5 +62,5 @@ Proibidos: "apaixonado por tecnologia", "transformando ideias em realidade" e af
 | Projetos (Wehner.tech, TSW, este site) | repositórios GitHub + deploys públicos | confirmada |
 | Stack principal | repositórios de código em produção | confirmada |
 | "IA aplicada" | Instagram / projetos | confirmada |
-| Python (explorando) | mencionado no briefing inicial | provável — sem evidência pública |
+| Python (explorando) | mencionado no briefing inicial | provável (sem evidência pública) |
 | E-mail joaowehner@gmail.com | conta do usuário | confirmada |
