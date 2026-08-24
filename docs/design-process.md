@@ -20,9 +20,9 @@ Duas direções foram consideradas dentro do conceito terminal:
 
 Tipografia como protagonista, um único terminal interativo como peça de identidade,
 muito respiro, superfícies escuras com diferenças sutis, um só verde de destaque.
-**Por quê**: com conteúdo enxuto (3 projetos, perfil em construção), uma interface
+**Por quê**: com conteúdo enxuto, uma interface
 densa estilo IDE ficaria vazia e artificial. A direção editorial valoriza o texto
-de posicionamento — que é o ativo mais forte do João (sócio + mercado específico).
+de posicionamento — que é o ativo mais forte do João (CEO + produto/SaaS + mercado específico).
 
 ### B — Terminal técnico estilo IDE ❌ descartada
 
@@ -89,10 +89,10 @@ Todos os aplicáveis corrigidos:
   teaser `ls ~/projects` com os 4 projetos e status.
 - Stack prometida sem evidência nos projetos → subheadline reescrito (honesto,
   "no dia a dia") + 4º projeto "Este site" (React 19 + TS, Lighthouse real).
-- Sobre repetia hero e stack 3× → reescrito com o ângulo sócio/negócio e o
-  inventário real ("dois sites, uma integração, fluxos com IA").
+- Sobre repetia hero e stack 3× → reescrito com o ângulo de engenharia/produto/SaaS e o
+  inventário real (plataforma Wehner.tech, integrações, fluxos com IA).
 - "Código aberto" sem link → alegação removida até o repositório ser público.
-- Card 1 renomeado ("TSW — Site institucional", "da qual sou sócio").
+- Cards organizados com Wehner.tech em destaque principal e cases de clientes (como a TSW) contextualizados.
 
 **Bugs e UX**
 - Menu mobile quebrado (backdrop-filter criava containing block do fixed) →
