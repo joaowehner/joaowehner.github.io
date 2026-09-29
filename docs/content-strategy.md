@@ -24,7 +24,7 @@ O posicionamento apresenta a atuação de João em desenvolvimento full-stack, p
 - Aplicações web e produtos SaaS, do frontend ao backend.
 - APIs, integrações entre serviços e automações de processos.
 - Software para diferentes jogos, incluindo Counter-Strike, com C++.
-- Stack: React, Next.js, TypeScript, Node.js, Supabase, PostgreSQL e C++.
+- Stack: React, Next.js, TypeScript, Node.js, PostgreSQL e C++.
 
 ## Mensagens
 

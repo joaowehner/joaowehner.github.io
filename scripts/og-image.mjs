@@ -60,9 +60,9 @@ const html = `<!doctype html>
     <div class="body">
       <div class="prompt"><span>~ $</span> whoami</div>
       <h1>João Guilherme</h1>
-      <div class="role">Desenvolvedor Full-Stack e CEO · Wehner Technologies</div>
-      <div class="sub">Construo produtos SaaS, automações e integrações para operações comerciais.</div>
-      <div class="foot"><b>wehner.tech</b><b>github.com/joaowehner</b><b>React · TypeScript · Node · Supabase</b></div>
+      <div class="role">Desenvolvedor de Software Full-Stack</div>
+      <div class="sub">Desenvolvo aplicações web, SaaS, APIs, automações e software para jogos.</div>
+      <div class="foot"><b>wehner.tech</b><b>github.com/joaowehner</b><b>React · TypeScript · Node.js · C++</b></div>
     </div>
   </div>
 </body></html>`

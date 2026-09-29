@@ -72,7 +72,7 @@ export const profile: Profile = {
   },
   about: [
     'Sou desenvolvedor de software full-stack e trabalho da concepção à entrega de aplicações web, produtos SaaS, APIs e integrações. Também crio automações para conectar serviços e reduzir tarefas manuais, sempre partindo das necessidades reais de cada produto.',
-    'Minha atuação reúne frontend, backend e dados: construo interfaces e serviços, modelo fluxos de informação e integro sistemas. Uso React, TypeScript, Node.js, PostgreSQL e Supabase conforme a necessidade de cada projeto.',
+    'Minha atuação reúne frontend, backend e dados: construo interfaces e serviços, modelo fluxos de informação e integro sistemas. Uso React, TypeScript, Node.js e PostgreSQL conforme a necessidade de cada projeto.',
     'Na WEHNER.tech, desenvolvo software em C++ para diferentes jogos, incluindo Counter-Strike. Também crio CRMs para gestão comercial e APIs para organizar e distribuir leads.',
   ],
   email: 'joaowehner@gmail.com',
@@ -136,7 +136,7 @@ export const profile: Profile = {
       description:
         'Sistema para gestão de contatos, leads, oportunidades e funil de vendas, com distribuição de leads para o time comercial.',
       role: 'Desenvolvimento full-stack',
-      tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Supabase'],
+      tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
       status: 'em produção',
     },
     {
@@ -170,7 +170,7 @@ export const profile: Profile = {
       id: 'web',
       title: 'web e SaaS',
       note: 'desenvolvimento full-stack',
-      items: ['HTML & CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Supabase'],
+      items: ['HTML & CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL'],
     },
     {
       id: 'integracoes',
