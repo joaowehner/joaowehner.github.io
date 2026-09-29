@@ -8,30 +8,31 @@ uma demonstração prática de trabalho.
 
 ## Público principal
 
-1. Potenciais parceiros e clientes dos mercados imobiliário e comercial.
+1. Potenciais parceiros e clientes que buscam aplicações web, SaaS, APIs, integrações, automações e software para jogos.
 2. Recrutadores e desenvolvedores que chegam pelo GitHub/LinkedIn.
 3. Contatos vindos do Instagram (link-in-bio).
 
 ## Posicionamento
 
-> Desenvolvedor full-stack e CEO da Wehner Technologies.
-> Desenvolve a Wehner.tech, produtos SaaS, automações e integrações para operações comerciais.
+> Desenvolvedor de Software Full-Stack.
+> Desenvolve aplicações web, SaaS, APIs e integrações, automações e software para jogos em C++.
 
-O posicionamento reflete a atuação real do João: desenvolvedor full-stack que lidera produto e negócio (Wehner Technologies / Wehner.tech) com foco em SaaS e operações reais (especialmente no mercado imobiliário).
+O posicionamento apresenta a atuação de João em desenvolvimento full-stack, produtos SaaS, APIs, integrações e automações, além de software para jogos com C++.
 
 ## Proposta de valor
 
-- Tecnologia aplicada a negócio real, em produção (produtos SaaS multi-tenant, integrações, automação de leads).
-- Liderança de produto e engenharia: entende o problema da operação e implementa a arquitetura técnica.
-- Stack moderna: React, Next.js, TypeScript, Node, Supabase, PostgreSQL.
+- Aplicações web e produtos SaaS, do frontend ao backend.
+- APIs, integrações entre serviços e automações de processos.
+- Software para diferentes jogos, incluindo Counter-Strike, com C++.
+- Stack: React, Next.js, TypeScript, Node.js, Supabase, PostgreSQL e C++.
 
 ## Mensagens
 
 | Elemento | Texto |
 |---|---|
-| Headline (H1 visual) | João Guilherme: Desenvolvedor Full-Stack |
-| Frase de impacto | "Construo produtos SaaS, automações e integrações para operações comerciais." |
-| Subheadline | Desenvolvedor full-stack e CEO da Wehner Technologies. Crio produtos SaaS, automações e integrações voltados para operações comerciais e mercado imobiliário, liderando a engenharia da Wehner.tech. |
+| Headline (H1 visual) | João Guilherme · Desenvolvedor de Software Full-Stack |
+| Frase de impacto | "Desenvolvo aplicações web, SaaS, APIs, automações e software para jogos." |
+| Subheadline | Desenvolvedor de software full-stack na Wehner Technologies. Crio aplicações web e produtos SaaS, desenvolvo APIs e integrações, automatizo processos e também trabalho com software para jogos em C++. |
 | CTA primário | Ver projetos |
 | CTA secundário | Vamos conversar |
 | CTA de contato | WhatsApp / enviar e-mail / copiar e-mail |
@@ -45,8 +46,8 @@ Proibidos: clichês como "apaixonado por tecnologia", "transformando ideias em r
 
 1. Hero (identidade + posicionamento + terminal)
 2. Sobre (contexto: quem, onde, o quê)
-3. Projetos (prova: Wehner.tech SaaS + cases de clientes/integrações + este site)
-4. Stack (competências em 3 níveis: principal / prática / explorando)
+3. Projetos (prova: WEHNER.tech para jogos + TSW CRM + site institucional + integração de leads)
+4. Stack (competências agrupadas por desenvolvimento web/SaaS, APIs/automação e jogos/C++)
 5. Links (função link-in-bio com Wehner.tech em destaque)
 6. Contato (conversão)
 
@@ -59,7 +60,7 @@ Proibidos: clichês como "apaixonado por tecnologia", "transformando ideias em r
 | Headline/posicionamento | Definição oficial | confirmada |
 | Localização Campo Grande·MS | LinkedIn + Instagram | confirmada |
 | CEO Wehner Technologies / Wehner.tech | Empresa e produto próprios | confirmada |
-| Projetos (Wehner.tech, TSW, este site) | repositórios GitHub + deploys públicos | confirmada |
+| Projetos (WEHNER.tech, TSW CRM, TSW institucional e TSW Leads API Bridge) | repositórios GitHub + deploys públicos | confirmada |
 | Stack principal | repositórios de código em produção | confirmada |
 | "IA aplicada" | Instagram / projetos | confirmada |
 | Python (explorando) | mencionado no briefing inicial | provável (sem evidência pública) |
