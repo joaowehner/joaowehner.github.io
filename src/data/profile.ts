@@ -73,7 +73,7 @@ export const profile: Profile = {
   about: [
     'Sou desenvolvedor de software full-stack e trabalho da concepção à entrega de aplicações web, produtos SaaS, APIs e integrações. Também crio automações para conectar serviços e reduzir tarefas manuais, sempre partindo das necessidades reais de cada produto.',
     'Minha atuação reúne frontend, backend e dados: construo interfaces e serviços, modelo fluxos de informação e integro sistemas. Uso React, TypeScript, Node.js, PostgreSQL e Supabase conforme a necessidade de cada projeto.',
-    'Na WEHNER.tech, desenvolvo software e tecnologia para diferentes jogos, incluindo Counter-Strike, com C++. Também criei este portfólio em React e TypeScript, do zero, e mantenho seu código aberto no GitHub.',
+    'Na WEHNER.tech, desenvolvo software em C++ para diferentes jogos, incluindo Counter-Strike. Também crio CRMs para gestão comercial e APIs para organizar e distribuir leads.',
   ],
   email: 'joaowehner@gmail.com',
   whatsappUrl: 'https://wa.me/5567998575834',
