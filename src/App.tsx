@@ -37,6 +37,9 @@ export default function App() {
         <TopBar />
         <main id="conteudo" tabIndex={-1} inert={intro === 'active' ? true : undefined}>
           <Hero badge={<Badge active={intro !== 'active'} animateEntry={intro === 'done'} />} />
+          <p className="container section-disclosure-hint">
+            Clique nos títulos para expandir ou recolher as seções.
+          </p>
           <About />
           <Projects />
           <Stack />

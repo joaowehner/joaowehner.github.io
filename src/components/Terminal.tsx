@@ -1,3 +1,4 @@
+import { openSection } from './openSection'
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/profile'
 import {
@@ -78,6 +79,7 @@ export default function Terminal() {
     setEntries((e) => [...e, { input: trimmed, lines: result.lines }])
 
     if (result.action?.type === 'goto') {
+      openSection(result.action.section)
       document.getElementById(result.action.section)?.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
