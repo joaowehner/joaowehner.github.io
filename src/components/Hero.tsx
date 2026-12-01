@@ -1,12 +1,13 @@
+import { type ReactNode } from 'react'
 import { profile } from '../data/profile'
-import Terminal from './Terminal'
 import './Hero.css'
 
-export default function Hero() {
+export default function Hero({ badge }: { badge: ReactNode }) {
   const github = profile.social.find((s) => s.id === 'github')
 
   return (
     <section className="hero container" id="inicio" aria-label="Apresentação">
+      <div className="hero__badge">{badge}</div>
       <div className="hero__content">
         <p className="hero__kicker">
           <span aria-hidden="true">~ $ </span>whoami
@@ -51,9 +52,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero__terminal">
-        <Terminal />
-      </div>
     </section>
   )
 }

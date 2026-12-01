@@ -82,6 +82,17 @@
   color: var(--text-2);
 }
 
+.terminal__line--labeled {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  color: var(--text-1);
+}
+
+.terminal__label {
+  color: var(--text-2);
+}
+
 .terminal__line--title {
   color: var(--accent);
   font-weight: 600;
@@ -115,6 +126,7 @@
 
 .terminal__input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   color: var(--text-1);

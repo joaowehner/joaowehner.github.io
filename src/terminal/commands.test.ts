@@ -11,11 +11,14 @@ describe('runCommand', () => {
     }
   })
 
-  it('whoami apresenta nome e papel', () => {
+  it('whoami apresenta o perfil completo e preserva o link da empresa', () => {
     const { lines } = runCommand('whoami', profile)
-    const text = lines.map((l) => l.text).join('\n')
-    expect(text).toContain(profile.displayName)
-    expect(text).toContain(profile.role)
+    expect(lines).toEqual([
+      { label: 'nome', text: profile.fullName },
+      { label: 'base', text: profile.location },
+      { label: 'papel', text: profile.role },
+      { label: 'empresa', text: profile.company.name, href: profile.company.url },
+    ])
   })
 
   it('projects navega até a seção de projetos', () => {

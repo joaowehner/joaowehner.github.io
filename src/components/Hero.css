@@ -1,10 +1,26 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: var(--space-7);
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1.25fr);
+  grid-template-areas: 'content badge';
+  gap: var(--gutter);
   align-items: center;
-  min-height: min(calc(100svh - var(--nav-height)), 54rem);
-  padding-block: calc(var(--nav-height) + var(--space-7)) var(--space-7);
+  padding-block: var(--nav-height) var(--space-5);
+}
+
+.hero__content {
+  grid-area: content;
+  min-width: 0;
+}
+
+.hero__badge {
+  grid-area: badge;
+  min-width: 0;
+  height: clamp(33rem, calc(100svh - var(--nav-height) - 2.25rem), 62rem);
+}
+
+.hero__badge > .badge {
+  width: 100%;
+  height: 100%;
 }
 
 .hero__kicker {
@@ -116,16 +132,31 @@
   color: var(--accent);
 }
 
-.hero__terminal {
-  min-width: 0;
+@media (min-width: 981px) {
+  .hero.container {
+    /* Keep the copy aligned with the other sections and give the scene the right gutter. */
+    --scene-extension: clamp(0px, (100% - var(--maxw)) / 2, 9rem);
+    width: min(100%, calc(var(--maxw) + var(--scene-extension)));
+    max-width: none;
+    margin-inline-start: max(0px, (100% - var(--maxw)) / 2);
+    margin-inline-end: 0;
+  }
+
+  .hero__content {
+    padding-block: var(--space-5);
+  }
 }
 
 @media (max-width: 980px) {
   .hero {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-    min-height: 0;
-    padding-top: calc(var(--nav-height) + var(--space-6));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'badge' 'content';
+    gap: clamp(var(--space-4), 3.5svh, var(--space-6));
+  }
+
+  .hero__badge {
+    height: clamp(20rem, 63svh, 34rem);
+    margin-inline: calc(-1 * var(--gutter));
   }
 
   .hero__headline,

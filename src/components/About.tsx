@@ -1,4 +1,5 @@
 import { profile } from '../data/profile'
+import Terminal from './Terminal'
 import './About.css'
 
 export default function About() {
@@ -16,30 +17,7 @@ export default function About() {
           ))}
         </div>
 
-        <aside className="about__card" aria-label="Resumo rápido">
-          <p className="about__card-line">
-            <span className="about__key">nome</span>
-            {profile.fullName}
-          </p>
-          <p className="about__card-line">
-            <span className="about__key">base</span>
-            {profile.location}
-          </p>
-          <p className="about__card-line">
-            <span className="about__key">papel</span>
-            {profile.role}
-          </p>
-          <p className="about__card-line">
-            <span className="about__key">empresa</span>
-            {profile.company.url ? (
-              <a href={profile.company.url} target="_blank" rel="noopener noreferrer">
-                {profile.company.name} ↗
-              </a>
-            ) : (
-              <span>{profile.company.name}</span>
-            )}
-          </p>
-        </aside>
+        <Terminal />
       </div>
     </section>
   )

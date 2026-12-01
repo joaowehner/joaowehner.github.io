@@ -1,0 +1,177 @@
+.portfolio {
+  --bg: #080e18;
+  --bg-raised: #0d1723;
+  --surface: #111c2a;
+  --surface-2: #172739;
+  --line: #26384c;
+  --line-strong: #415d77;
+  --text-1: #ecf3fb;
+  --text-2: #b0c1d3;
+  --text-3: #8ba0b7;
+  --accent: #63e4aa;
+  --accent-strong: #8af5c3;
+  --accent-tint: rgb(99 228 170 / 11%);
+  --cyan: #79cee9;
+  --shadow-window: 0 22px 52px -35px #01060d, inset 0 1px rgb(164 205 245 / 13%);
+  --shadow-card: 0 18px 38px -29px #01060d, inset 0 1px rgb(151 203 245 / 9%);
+  color: var(--text-1);
+}
+
+.portfolio > :is(main, .footer) {
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio :is(.hero, .section) {
+  position: relative;
+  isolation: isolate;
+}
+
+.portfolio .hero::before,
+.portfolio .section::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  transition: opacity 600ms ease-out;
+}
+
+.app--intro-active .portfolio :is(.hero, .section)::before {
+  opacity: 0;
+}
+
+.portfolio .hero::before {
+  background:
+    radial-gradient(ellipse 36% 55% at 74% 48%, rgb(40 100 187 / 21%), transparent 71%),
+    radial-gradient(ellipse 31% 46% at 77% 38%, rgb(38 159 152 / 13%), transparent 73%);
+}
+
+.portfolio #sobre::before {
+  inset-block: -16% -24%;
+  background: radial-gradient(ellipse 34% 59% at 74% 46%, rgb(27 106 132 / 22%), transparent 73%);
+}
+
+.portfolio #projetos::before {
+  inset-block: -17% -12%;
+  background: radial-gradient(ellipse 44% 49% at 33% 39%, rgb(35 88 170 / 25%), transparent 74%);
+}
+
+.portfolio #stack::before {
+  background: radial-gradient(ellipse 38% 59% at 70% 53%, rgb(30 69 128 / 18%), transparent 75%);
+}
+
+.portfolio #links::before {
+  background: radial-gradient(ellipse 34% 58% at 26% 55%, rgb(24 76 124 / 17%), transparent 76%);
+}
+
+.portfolio #contato::before {
+  inset-block: -27% -19%;
+  background: radial-gradient(ellipse 38% 63% at 72% 47%, rgb(22 115 100 / 23%), transparent 72%);
+}
+
+.portfolio .topbar {
+  background: rgb(8 14 24 / 88%);
+  border-bottom-color: rgb(110 153 203 / 25%);
+}
+
+.portfolio .topbar::before {
+  backdrop-filter: blur(8px);
+}
+
+.portfolio .topbar__link--active {
+  text-shadow: 0 0 18px rgb(99 228 170 / 32%);
+}
+
+.portfolio .hero__title {
+  text-shadow: 0 1px 22px rgb(159 200 248 / 12%);
+}
+
+.portfolio .hero__role {
+  text-shadow: 0 0 20px rgb(99 228 170 / 17%);
+}
+
+.portfolio :is(.hero__cta--primary, .contact__cta) {
+  background: #68e4ad;
+  box-shadow: inset 0 1px 0 rgb(230 255 242 / 37%), 0 7px 21px -9px rgb(73 227 158 / 54%);
+  transition: background var(--t-fast), box-shadow var(--t-base), transform var(--t-fast);
+}
+
+.portfolio :is(.hero__cta--primary, .contact__cta):is(:hover, :focus-visible) {
+  background: var(--accent-strong);
+  box-shadow: inset 0 1px 0 rgb(230 255 242 / 50%), 0 8px 26px -8px rgb(73 227 158 / 63%);
+}
+
+.portfolio .hero__cta--secondary {
+  background: rgb(10 21 36 / 54%);
+}
+
+.portfolio .hero__cta--secondary:is(:hover, :focus-visible) {
+  border-color: var(--cyan);
+  background: rgb(121 206 233 / 10%);
+  color: var(--text-1);
+}
+
+.portfolio :is(.hero__meta a, .projects__link, .contact__secondary):is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+  text-decoration-color: var(--accent);
+}
+
+.portfolio .terminal {
+  background: linear-gradient(153deg, #16283b, #101b29 67%);
+  border-color: var(--line-strong);
+}
+
+.portfolio :is(.terminal__bar, .terminal__input-row, .terminal__quick) {
+  background: #0d1927;
+}
+
+.portfolio .terminal__prompt,
+.portfolio .terminal__echo span {
+  text-shadow: 0 0 14px rgb(99 228 170 / 38%);
+}
+
+.portfolio .terminal:focus-within {
+  border-color: color-mix(in srgb, var(--cyan) 52%, var(--line-strong));
+}
+
+.portfolio .terminal__chip:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--accent) 56%, var(--line));
+  background: var(--accent-tint);
+}
+
+.portfolio :is(.projects__card, .stack__group, .links__row) {
+  background: linear-gradient(145deg, #142334, #101b29 78%);
+  box-shadow: var(--shadow-card);
+}
+
+.portfolio :is(.projects__card, .links__row):is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--cyan) 46%, var(--line-strong));
+  box-shadow: inset 0 1px 0 rgb(150 218 248 / 17%), 0 16px 40px -30px rgb(48 160 232 / 62%);
+}
+
+.portfolio .projects__bar {
+  background: #101e2d;
+}
+
+.portfolio .projects__status--live {
+  border-color: rgb(99 228 170 / 39%);
+}
+
+.portfolio .contact {
+  background: linear-gradient(132deg, #111e2d 34%, #122731);
+  border-color: #2c4850;
+}
+
+.portfolio .contact::before {
+  background: radial-gradient(ellipse 58% 120% at 92% 13%, rgb(62 186 143 / 13%), transparent 75%);
+}
+
+@media (max-width: 980px) {
+  .portfolio .hero::before {
+    background:
+      radial-gradient(ellipse 82% 39% at 55% 27%, rgb(30 105 158 / 18%), transparent 74%),
+      radial-gradient(ellipse 82% 44% at 31% 53%, rgb(45 78 149 / 15%), transparent 72%);
+  }
+}

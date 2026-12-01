@@ -23,16 +23,9 @@ const hintEntry: Entry = {
   ],
 }
 
-// Estado inicial complementa o hero (que já diz quem é o João):
-// um teaser dos projetos em vez de repetir a identidade.
+const initialCommand = 'whoami'
 const initialEntries: Entry[] = [
-  {
-    input: 'ls ~/projects',
-    lines: profile.projects.map((p) => ({
-      text: `  ${p.path.replace('~/projects/', '').padEnd(20)} ${p.status}`,
-      kind: 'out' as const,
-    })),
-  },
+  { input: initialCommand, lines: runCommand(initialCommand, profile).lines },
   hintEntry,
 ]
 
@@ -52,6 +45,10 @@ export default function Terminal() {
   useEffect(() => {
     const el = outputRef.current
     if (!el) return
+    if (entries === initialEntries) {
+      el.scrollTop = 0
+      return
+    }
     const items = el.querySelectorAll<HTMLElement>('.terminal__entry')
     const last = items[items.length - 1]
     // Resposta mais alta que a janela: mostra o início dela;
@@ -158,19 +155,16 @@ export default function Terminal() {
                 {entry.input}
               </p>
             )}
-            {entry.lines.map((line, j) =>
-              line.href ? (
-                <p className={lineClass(line.kind)} key={j}>
+            {entry.lines.map((line, j) => (
+              <p className={lineClass(line.kind) + (line.label ? ' terminal__line--labeled' : '')} key={j}>
+                {line.label && <span className="terminal__label">{line.label}:</span>}
+                {line.href ? (
                   <a href={line.href} target="_blank" rel="noopener noreferrer">
                     {line.text}
                   </a>
-                </p>
-              ) : (
-                <p className={lineClass(line.kind)} key={j}>
-                  {line.text}
-                </p>
-              ),
-            )}
+                ) : <span>{line.text}</span>}
+              </p>
+            ))}
           </div>
         ))}
         {hint.length > 0 && (

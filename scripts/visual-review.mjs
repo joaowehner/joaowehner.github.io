@@ -51,10 +51,19 @@ for (const vp of viewports) {
       const style = getComputedStyle(el)
       if (style.position === 'fixed') return
       if (r.right > vw + 1 || r.left < -1) {
+        // Decorative fixed layers may extend internally while painting only inside the viewport.
+        const layer = el.parentElement?.closest('[aria-hidden="true"]')
+        if (layer) {
+          const clipping = getComputedStyle(layer)
+          const frame = layer.getBoundingClientRect()
+          if (clipping.position === 'fixed' && ['hidden', 'clip'].includes(clipping.overflowX)
+            && frame.left >= -1 && frame.right <= vw + 1) return
+        }
         bad.push(`${el.tagName}.${String(el.className).split(' ')[0]} right=${Math.round(r.right)}`)
       }
     })
-    return { vw, scrollW: document.body.scrollWidth, bad: bad.slice(0, 8) }
+    const scrollW = Math.max(document.body.scrollWidth, document.documentElement.scrollWidth)
+    return { vw, scrollW, bad: bad.slice(0, 8) }
   })
   if (metrics.bad.length > 0 || metrics.scrollW > vp.width + 1) {
     overflow.push({ vp: vp.name, ...metrics })

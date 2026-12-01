@@ -7,6 +7,7 @@ export type LineKind = 'out' | 'muted' | 'accent' | 'error' | 'link' | 'title'
 
 export interface Line {
   text: string
+  label?: string
   kind?: LineKind
   href?: string
 }
@@ -62,9 +63,10 @@ export const commands: TerminalCommand[] = [
     description: 'quem está por trás deste site',
     run: (p) => ({
       lines: [
-        { text: p.displayName, kind: 'title' },
-        { text: `${p.role} · Wehner Technologies · Wehner.tech`, kind: 'out' },
-        { text: p.location, kind: 'muted' },
+        { label: 'nome', text: p.fullName },
+        { label: 'base', text: p.location },
+        { label: 'papel', text: p.role },
+        { label: 'empresa', text: p.company.name, href: p.company.url },
       ],
     }),
   },

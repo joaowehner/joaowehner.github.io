@@ -81,7 +81,6 @@ export default function CursorTrail() {
     if (!ctx) return
 
     const finePointer = window.matchMedia('(pointer: fine)')
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     // Cores lidas dos tokens: o efeito nunca diverge do tema
     const rootStyles = getComputedStyle(document.documentElement)
@@ -459,19 +458,16 @@ export default function CursorTrail() {
       interactive = false
     }
 
-    // Só em ponteiro fino e sem preferência por menos movimento;
-    // reage a mudanças (mouse plugado/removido, ajuste do sistema)
+    // Ativa apenas com ponteiro fino, inclusive ao conectar um mouse.
     const syncEnabled = () => {
-      if (finePointer.matches && !reducedMotion.matches) activate()
+      if (finePointer.matches) activate()
       else deactivate()
     }
     syncEnabled()
     finePointer.addEventListener('change', syncEnabled)
-    reducedMotion.addEventListener('change', syncEnabled)
 
     return () => {
       finePointer.removeEventListener('change', syncEnabled)
-      reducedMotion.removeEventListener('change', syncEnabled)
       deactivate()
     }
   }, [])

@@ -87,12 +87,12 @@ for (const view of [
     } catch {
       /* sem storage */
     }
-    // contador de frames para medir repouso do loop
-    const orig = window.requestAnimationFrame.bind(window)
-    window.__rafCount = 0
-    window.requestAnimationFrame = (fn) => {
-      window.__rafCount++
-      return orig(fn)
+    // Each cursor frame clears its canvas. Count those frames independently of WebGL.
+    const clear = CanvasRenderingContext2D.prototype.clearRect
+    window.__cursorFrames = 0
+    CanvasRenderingContext2D.prototype.clearRect = function (...args) {
+      if (this.canvas.classList.contains('cursor-trail')) window.__cursorFrames++
+      return clear.apply(this, args)
     }
   })
   const page = await context.newPage()
@@ -144,10 +144,10 @@ for (const view of [
   await page.waitForTimeout(1000)
   const idle = await readCanvas(page, { x: cx + 400 - 24, y: cy - 120 - 24, w: 48, h: 48, outside: true })
   ok(`${view.name}: nada preso após repouso`, idle.count === 0, `pixels fora do caret: ${idle.count}`)
-  const rafA = await page.evaluate(() => window.__rafCount)
+  const framesBeforeIdle = await page.evaluate(() => window.__cursorFrames)
   await page.waitForTimeout(600)
-  const rafB = await page.evaluate(() => window.__rafCount)
-  ok(`${view.name}: loop dorme com cursor parado`, rafB - rafA <= 2, `frames em 600ms: ${rafB - rafA}`)
+  const framesDuringIdle = await page.evaluate(() => window.__cursorFrames) - framesBeforeIdle
+  ok(`${view.name}: loop dorme com cursor parado`, framesDuringIdle <= 2, `frames em 600ms: ${framesDuringIdle}`)
 
   // 4. Hover em elemento interativo → caret âmbar em retículo
   // (CTA do hero: visível e fora do nav, que cobre o trail por camada)
@@ -193,7 +193,7 @@ for (const view of [
   await context.close()
 }
 
-// 7. prefers-reduced-motion → efeito totalmente desligado (buffer zerado)
+// 7. A preferência do sistema não desliga o efeito de cursor com mouse.
 {
   const context = await browser.newContext({
     viewport: { width: 1280, height: 720 },
@@ -209,7 +209,7 @@ for (const view of [
   const page = await context.newPage()
   await page.goto(url, { waitUntil: 'networkidle' })
   const w = await page.evaluate(() => document.querySelector('.cursor-trail')?.width)
-  ok('reduced-motion desliga o efeito', w === 0, `buffer: ${w}`)
+  ok('efeito ativo com prefers-reduced-motion', w > 0, `buffer: ${w}`)
   await context.close()
 }
 

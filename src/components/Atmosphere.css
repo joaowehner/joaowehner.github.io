@@ -1,0 +1,143 @@
+.atmosphere {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+}
+
+.atmosphere[data-active] {
+  opacity: 1;
+}
+
+.atmosphere__wash,
+.atmosphere__field,
+.atmosphere__trace {
+  position: absolute;
+}
+
+.atmosphere__wash--blue {
+  width: min(108vw, 100rem);
+  height: max(48rem, 115svh);
+  left: -28vw;
+  top: -36svh;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgb(38 85 171 / 49%),
+    rgb(23 61 128 / 34%) 44%,
+    rgb(11 40 97 / 12%) 70%,
+    transparent 100%
+  );
+  opacity: 0.88;
+}
+
+.atmosphere__wash--teal {
+  width: min(72vw, 75rem);
+  height: max(39rem, 100svh);
+  right: -10vw;
+  top: 12svh;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgb(20 122 119 / 35%),
+    rgb(13 83 106 / 20%) 48%,
+    rgb(12 62 100 / 8%) 76%,
+    transparent 100%
+  );
+  opacity: 0.79;
+}
+
+.atmosphere__field {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.88;
+}
+
+.atmosphere__trace {
+  width: clamp(5rem, 12vw, 12rem);
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(129 183 239 / 33%) 69%, #c4e4f5);
+}
+
+.atmosphere__trace--north {
+  top: 14%;
+  left: 15%;
+  --trace-duration: 10s;
+  --trace-phase: -6.9s;
+}
+
+.atmosphere__trace--center {
+  top: 29%;
+  left: 49%;
+  --trace-duration: 12.7s;
+  --trace-phase: -5.5s;
+}
+
+.atmosphere__trace--south {
+  top: 55%;
+  left: 9%;
+  --trace-duration: 14s;
+  --trace-phase: -3.7s;
+}
+
+.atmosphere[data-active] .atmosphere__wash--blue {
+  animation: atmosphere-blue 18s -5s ease-in-out infinite alternate;
+}
+
+.atmosphere[data-active] .atmosphere__wash--teal {
+  animation: atmosphere-teal 23s -11s ease-in-out infinite alternate;
+}
+
+.atmosphere[data-active] .atmosphere__trace {
+  animation: atmosphere-trace var(--trace-duration) var(--trace-phase) linear infinite;
+}
+
+.atmosphere[data-active][data-paused] :is(.atmosphere__wash, .atmosphere__trace) {
+  animation-play-state: paused;
+}
+
+@keyframes atmosphere-blue {
+  from { transform: translate3d(-7%, -5%, 0) scale(0.95); opacity: 0.71; }
+  to { transform: translate3d(9%, 12%, 0) scale(1.08); opacity: 1; }
+}
+
+@keyframes atmosphere-teal {
+  from { transform: translate3d(4%, 10%, 0) scale(1.05); opacity: 0.75; }
+  to { transform: translate3d(-9%, -7%, 0) scale(0.92); opacity: 1; }
+}
+
+@keyframes atmosphere-trace {
+  0%, 62% { transform: translate3d(-15vw, -10vw, 0) rotate(33deg); opacity: 0; }
+  66% { opacity: 0.84; }
+  74% { opacity: 0.66; }
+  81%, 100% { transform: translate3d(37vw, 24vw, 0) rotate(33deg); opacity: 0; }
+}
+
+@media (max-width: 980px) {
+  .atmosphere__wash--blue {
+    width: max(151vw, 34rem);
+    height: 91svh;
+    left: -53vw;
+    top: -24svh;
+  }
+
+  .atmosphere__wash--teal {
+    width: max(155vw, 36rem);
+    height: 84svh;
+    right: -75vw;
+    top: 15svh;
+  }
+
+  .atmosphere__trace--center {
+    left: 45%;
+    top: 40%;
+  }
+
+  .atmosphere__trace--south {
+    top: 67%;
+  }
+}
