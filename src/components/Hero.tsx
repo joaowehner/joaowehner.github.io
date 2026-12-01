@@ -1,3 +1,4 @@
+import { openSection } from './openSection'
 import { type ReactNode } from 'react'
 import { profile } from '../data/profile'
 import './Hero.css'
@@ -33,10 +34,10 @@ export default function Hero({ badge }: { badge: ReactNode }) {
         </p>
 
         <div className="hero__ctas">
-          <a className="hero__cta hero__cta--primary" href="#projetos">
+          <a className="hero__cta hero__cta--primary" href="#projetos" onClick={() => openSection('projetos')}>
             Ver projetos
           </a>
-          <a className="hero__cta hero__cta--secondary" href="#contato">
+          <a className="hero__cta hero__cta--secondary" href="#contato" onClick={() => openSection('contato')}>
             Vamos conversar
           </a>
           {github && (

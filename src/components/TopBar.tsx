@@ -1,3 +1,4 @@
+import { openSection } from './openSection'
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -58,7 +59,11 @@ export default function TopBar() {
         href={`#${id}`}
         className={`topbar__link ${active === id ? 'topbar__link--active' : ''}`}
         aria-current={active === id ? 'true' : undefined}
-        onClick={onClick}
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          openSection(id)
+          onClick?.()
+        }}
       >
         {label}
       </a>
