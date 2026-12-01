@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Intro from './components/Intro'
 import { readIntroGate } from './components/introGate'
+import { revealSectionFromHash } from './components/openSection'
 import CursorTrail from './components/CursorTrail'
 import Atmosphere from './components/Atmosphere'
 import TopBar from './components/TopBar'
@@ -21,6 +22,15 @@ type IntroState = 'none' | 'active' | 'done'
 
 export default function App() {
   const [intro, setIntro] = useState<IntroState>(() => (readIntroGate() ? 'active' : 'none'))
+
+  // Links diretos (#projetos etc.) abrem a seção de destino, inclusive
+  // quando a navegação acontece com o conteúdo já montado.
+  useEffect(() => {
+    if (intro === 'active') return
+    revealSectionFromHash()
+    window.addEventListener('hashchange', revealSectionFromHash)
+    return () => window.removeEventListener('hashchange', revealSectionFromHash)
+  }, [intro])
 
   const appClass =
     intro === 'active' ? 'app--intro-active' : intro === 'done' ? 'app--intro-done' : ''

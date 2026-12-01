@@ -1,4 +1,4 @@
-import { openSection } from './openSection'
+import { revealSection } from './openSection'
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -61,7 +61,7 @@ export default function TopBar() {
         aria-current={active === id ? 'true' : undefined}
         onClick={(event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-          openSection(id)
+          revealSection(id)
           onClick?.()
         }}
       >

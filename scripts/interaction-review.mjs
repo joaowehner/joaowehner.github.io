@@ -166,6 +166,14 @@ await kb.keyboard.press('Tab') // skip-link
 const skipFocused = await kb.evaluate(() => document.activeElement?.className ?? '')
 ok('skip-link é o primeiro foco', skipFocused.includes('skip-link'), skipFocused)
 
+// 13. Link direto com hash abre a seção de destino
+const deep = await context.newPage()
+await deep.goto(`${url}/#projetos`, { waitUntil: 'networkidle' })
+await deep.waitForFunction(
+  () => document.getElementById('projetos-toggle')?.getAttribute('aria-expanded') === 'true',
+)
+ok('link direto (#projetos) expande a seção', true)
+
 await browser.close()
 
 const failures = results.filter((r) => !r.pass)

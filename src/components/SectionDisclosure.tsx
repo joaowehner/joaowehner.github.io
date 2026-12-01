@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { SECTION_OPEN_EVENT } from './openSection'
 import './SectionDisclosure.css'
 
 interface SectionDisclosureProps {
@@ -11,6 +12,16 @@ interface SectionDisclosureProps {
 export default function SectionDisclosure({ id, command, title, children }: SectionDisclosureProps) {
   const [expanded, setExpanded] = useState(false)
   const panelId = `${id}-conteudo`
+
+  // Atalhos (nav, hero, terminal, hash) pedem a expansão por evento,
+  // sem depender do estado do botão no DOM — evita corrida entre renders.
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      if ((event as CustomEvent<string>).detail === id) setExpanded(true)
+    }
+    window.addEventListener(SECTION_OPEN_EVENT, onOpen)
+    return () => window.removeEventListener(SECTION_OPEN_EVENT, onOpen)
+  }, [id])
 
   return (
     <>

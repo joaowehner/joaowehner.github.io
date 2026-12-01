@@ -13,6 +13,12 @@ html {
   scroll-padding-top: calc(var(--nav-height) + 1rem);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--text-1);

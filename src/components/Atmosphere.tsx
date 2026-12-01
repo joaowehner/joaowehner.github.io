@@ -3,8 +3,10 @@ import { mountAmbientParticles } from './ambientParticles'
 import './Atmosphere.css'
 
 function revealSections(portfolio: HTMLElement) {
+  // Cabeçalhos e o cartão de contato entram ao rolar. O conteúdo das
+  // seções tem animação própria de expansão (SectionDisclosure.css).
   const targets = portfolio.querySelectorAll<HTMLElement>(
-    'main > .section > .section-head, main > .section > .section-head + *, #contato > .contact',
+    'main > .section > .section-head, #contato > .contact',
   )
   const animations = new Set<Animation>()
 

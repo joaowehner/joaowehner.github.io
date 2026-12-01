@@ -16,10 +16,6 @@
   pointer-events: none;
 }
 
-.contact__head {
-  margin-bottom: var(--space-4);
-}
-
 .contact__text {
   color: var(--text-2);
   max-width: 52ch;

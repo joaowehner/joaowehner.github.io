@@ -1,34 +1,63 @@
 import { useEffect, useState } from 'react'
 
+/** Faixa horizontal da viewport usada para eleger a seção ativa. */
+const BAND_START = 0.3
+const BAND_END = 0.45
+
 /**
- * Observa as seções da página e devolve o id da que está em foco,
- * para a navegação destacar o item ativo. No hero (antes da primeira
- * seção) nenhum item fica ativo.
+ * Destaca a seção que ocupa a maior parte de uma faixa da viewport.
+ * A comparação por área (em vez de "primeira visível") evita que uma
+ * seção alta logo acima roube o destaque de quem está em foco.
  */
 export function useActiveSection(sectionIds: string[]): string {
-  const [active, setActive] = useState<string>('')
+  const [active, setActive] = useState('')
 
   useEffect(() => {
-    const visible = new Set<string>()
+    let frame = 0
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id)
-          else visible.delete(entry.target.id)
+    const measure = () => {
+      frame = 0
+      const bandTop = window.innerHeight * BAND_START
+      const bandBottom = window.innerHeight * BAND_END
+      let current = ''
+      let best = 0
+
+      for (const id of sectionIds) {
+        const element = document.getElementById(id)
+        if (!element) continue
+        const rect = element.getBoundingClientRect()
+        const overlap = Math.min(rect.bottom, bandBottom) - Math.max(rect.top, bandTop)
+        if (overlap > best) {
+          best = overlap
+          current = id
         }
-        // Primeira seção visível na ordem do documento vence
-        const current = sectionIds.find((id) => visible.has(id)) ?? ''
-        setActive(current)
-      },
-      { rootMargin: '-30% 0px -55% 0px' },
-    )
+      }
 
-    for (const id of sectionIds) {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
+      setActive((previous) => (previous === current ? previous : current))
     }
-    return () => observer.disconnect()
+
+    const schedule = () => {
+      if (frame !== 0) return
+      frame = window.requestAnimationFrame(measure)
+    }
+
+    measure()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+
+    // Expansão e recolhimento mudam o layout sem gerar scroll.
+    const resizeObserver = new ResizeObserver(schedule)
+    for (const id of sectionIds) {
+      const element = document.getElementById(id)
+      if (element) resizeObserver.observe(element)
+    }
+
+    return () => {
+      if (frame !== 0) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      resizeObserver.disconnect()
+    }
   }, [sectionIds])
 
   return active
