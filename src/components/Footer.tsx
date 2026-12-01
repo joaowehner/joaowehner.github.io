@@ -14,7 +14,7 @@ export default function Footer() {
           {profile.brand} &copy; {year}
         </p>
         <p className="footer__item footer__item--muted">
-          React · TypeScript · Vite · CSS autoral
+          React · TypeScript · Vite · CSS
           {profile.sourceUrl && (
             <>
               {' · '}

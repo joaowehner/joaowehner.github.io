@@ -31,8 +31,8 @@ O posicionamento apresenta a atuação de João em desenvolvimento full-stack, p
 | Elemento | Texto |
 |---|---|
 | Headline (H1 visual) | João Guilherme · Desenvolvedor de Software Full-Stack |
-| Frase de impacto | "Desenvolvo aplicações web, SaaS, APIs, automações e software para jogos." |
-| Subheadline | Desenvolvedor de software full-stack na Wehner Technologies. Crio aplicações web e produtos SaaS, desenvolvo APIs e integrações, automatizo processos e também trabalho com software para jogos em C++. |
+| Frase de impacto | "Desenvolvo software sob medida." |
+| Subheadline | Crio aplicações web e produtos SaaS, desenvolvo APIs e integrações, automatizo processos e também trabalho com software para jogos em C++. |
 | CTA primário | Ver projetos |
 | CTA secundário | Vamos conversar |
 | CTA de contato | WhatsApp / enviar e-mail / copiar e-mail |
@@ -46,7 +46,7 @@ Proibidos: clichês como "apaixonado por tecnologia", "transformando ideias em r
 
 1. Hero (identidade + posicionamento + terminal)
 2. Sobre (contexto: quem, onde, o quê)
-3. Projetos (prova: WEHNER.tech para jogos + TSW CRM + site institucional + integração de leads)
+3. Projetos (prova: Wehner.tech para jogos + TSW CRM + site institucional + integração de leads)
 4. Stack (competências agrupadas por desenvolvimento web/SaaS, APIs/automação e jogos/C++)
 5. Links (função link-in-bio com Wehner.tech em destaque)
 6. Contato (conversão)
@@ -59,8 +59,8 @@ Proibidos: clichês como "apaixonado por tecnologia", "transformando ideias em r
 | Marca "joaowehner" | resposta do João | confirmada |
 | Headline/posicionamento | Definição oficial | confirmada |
 | Localização Campo Grande·MS | LinkedIn + Instagram | confirmada |
-| CEO Wehner Technologies / Wehner.tech | Empresa e produto próprios | confirmada |
-| Projetos (WEHNER.tech, TSW CRM, TSW institucional e TSW Leads API Bridge) | repositórios GitHub + deploys públicos | confirmada |
+| CEO Wehner Technologien / Wehner.tech | Empresa e produto próprios | confirmada |
+| Projetos (Wehner.tech, TSW CRM, TSW institucional e TSW Leads API Bridge) | repositórios GitHub + deploys públicos | confirmada |
 | Stack principal | repositórios de código em produção | confirmada |
 | "IA aplicada" | Instagram / projetos | confirmada |
 | Python (explorando) | mencionado no briefing inicial | provável (sem evidência pública) |

@@ -62,18 +62,18 @@ export const profile: Profile = {
   fullName: 'João Guilherme Wehner Ricartes',
   displayName: 'João Guilherme',
   role: 'Desenvolvedor de Software Full-Stack',
-  headline: 'Desenvolvo aplicações web, SaaS, APIs, automações e software para jogos.',
+  headline: 'Desenvolvo software sob medida.',
   subheadline:
-    'Desenvolvedor de software full-stack na Wehner Technologies. Crio aplicações web e produtos SaaS, desenvolvo APIs e integrações, automatizo processos e também trabalho com software para jogos em C++.',
+    'Crio aplicações web e produtos SaaS, desenvolvo APIs e integrações, automatizo processos e também trabalho com software para jogos em C++.',
   location: 'Campo Grande · MS, Brasil',
   company: {
-    name: 'Wehner Technologies',
+    name: 'Wehner Technologien',
     url: 'https://wehner.tech/',
   },
   about: [
-    'Sou desenvolvedor de software full-stack e trabalho da concepção à entrega de aplicações web, produtos SaaS, APIs e integrações. Também crio automações para conectar serviços e reduzir tarefas manuais, sempre partindo das necessidades reais de cada produto.',
+    'Sou desenvolvedor de software full-stack e trabalho da concepção à entrega de aplicações web, produtos SaaS, APIs e integrações. Crio CRMs para gestão comercial, APIs para organizar e distribuir leads e automações para conectar serviços e reduzir tarefas manuais, sempre partindo das necessidades reais de cada produto.',
     'Minha atuação reúne frontend, backend e dados: construo interfaces e serviços, modelo fluxos de informação e integro sistemas. Uso React, TypeScript, Node.js e PostgreSQL conforme a necessidade de cada projeto.',
-    'Na WEHNER.tech, desenvolvo software em C++ para diferentes jogos, incluindo Counter-Strike. Também crio CRMs para gestão comercial e APIs para organizar e distribuir leads.',
+    'Na Wehner.tech, desenvolvo software em C++ para diferentes jogos, incluindo Counter-Strike.',
   ],
   email: 'joaowehner@gmail.com',
   whatsappUrl: 'https://wa.me/5567998575834',
@@ -118,7 +118,7 @@ export const profile: Profile = {
     {
       id: 'wehner-tech',
       path: '~/projects/wehner-tech',
-      name: 'WEHNER.tech',
+      name: 'Wehner.tech',
       tagline: 'Software em C++ e tecnologia para jogos',
       description:
         'Desenvolvimento de software em C++ para diferentes jogos, incluindo Counter-Strike.',
@@ -145,9 +145,9 @@ export const profile: Profile = {
       name: 'TSW: Site institucional',
       tagline: 'Site institucional com captação integrada de leads',
       description:
-        'Site institucional desenvolvido para a cliente TSW Soluções Inteligentes, com apresentação de serviços, curadoria de negócios e formulários conectados à captação de leads.',
+        'Site institucional desenvolvido para a cliente TSW Soluções Inteligentes, com apresentação de serviços, curadoria de negócios e formulários conectados à captação de leads. É um dos vários sites institucionais que já desenvolvi com esse mesmo formato de entrega.',
       role: 'Desenvolvimento frontend e deploy',
-      tech: ['HTML', 'CSS', 'JavaScript', 'Hostinger'],
+      tech: ['HTML', 'CSS', 'JavaScript'],
       status: 'em produção',
       url: 'https://tswsolucoesinteligentes.com.br',
       urlLabel: 'tswsolucoesinteligentes.com.br',
@@ -162,7 +162,7 @@ export const profile: Profile = {
       role: 'Arquitetura de backend e implementação',
       tech: ['Node.js', 'JavaScript', 'PostgreSQL', 'APIs REST'],
       status: 'privado',
-      footerNote: 'código privado, detalhes sob conversa',
+      footerNote: 'código privado',
     },
   ],
   stack: [
@@ -181,8 +181,8 @@ export const profile: Profile = {
     {
       id: 'jogos',
       title: 'software para jogos',
-      note: 'desenvolvimento com C++',
-      items: ['C++', 'Software para jogos', 'Counter-Strike'],
+      note: 'desenvolvimento com C/C++',
+      items: ['C/C++', 'Software para jogos', 'Valve Corporation games'],
     },
   ],
   siteUrl: 'https://joaowehner.github.io/',
